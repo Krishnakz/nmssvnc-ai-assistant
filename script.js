@@ -14,7 +14,7 @@ async function sendMessage(){
     if(!message) return;
 
     chatBox.innerHTML += `
-        <div class="user-message">${message}</div>
+        <div class="user-message">${ChatUtils.escapeText(message)}</div>
     `;
 
     input.value = "";
@@ -30,20 +30,7 @@ async function sendMessage(){
     `;
 
     chatBox.scrollTop = chatBox.scrollHeight;
-    const lowerMsg = message.toLowerCase();
-
-if(
-    lowerMsg.includes("course") ||
-    lowerMsg.includes("courses") ||
-    lowerMsg.includes("enna course") ||
-    lowerMsg.includes("enna courses") ||
-    lowerMsg.includes("course iruku") ||
-    lowerMsg.includes("courses iruku") ||
-    lowerMsg.includes("course lam") ||
-    lowerMsg.includes("courses lam") ||
-    lowerMsg.includes("ug") ||
-    lowerMsg.includes("pg")
-){
+if(ChatUtils.isCourseQuery(message)){
 
     const typing =
     document.getElementById("typing");
@@ -83,7 +70,7 @@ if(
 
         chatBox.innerHTML += `
             <div class="bot-message">
-                ${data.reply}
+                ${ChatUtils.escapeText(data.reply).replace(/\n/g, '<br>')}
             </div>
         `;
 
