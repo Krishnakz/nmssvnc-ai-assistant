@@ -9,7 +9,7 @@ dotenv.config();
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 const genAI = new GoogleGenerativeAI(
 process.env.GEMINI_API_KEY
@@ -20,7 +20,10 @@ app.post("/chat", async (req,res)=>{
 try{
 
 const userMessage =
-req.body.message;
+req.body?.message;
+if (typeof userMessage !== "string" || !userMessage.trim() || userMessage.length > 4000) {
+    return res.status(400).json({reply:"Please enter a message of 1 to 4,000 characters."});
+}
 
 const model =
 genAI.getGenerativeModel({
@@ -213,7 +216,7 @@ reply
 }
 catch (error) {
 
-    console.error(error);
+    console.error("Chat request failed");
 
     let msg =
     "❌ Server Error. Please try again.";
